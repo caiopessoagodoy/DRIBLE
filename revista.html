@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRIBLE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .revista-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .revista-viewer {
+            width: 100%;
+            height: 80vh;
+            overflow-x: auto;
+            overflow-y: hidden;
+            cursor: grab;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge */
+        }
+
+        .revista-viewer::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .revista-viewer:active {
+            cursor: grabbing;
+        }
+
+        .paginas-container {
+            display: flex;
+            height: 100%;
+            width: max-content;
+        }
+
+        .pagina {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .nav-arrow:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-arrow-left {
+            left: 20px;
+        }
+
+        .nav-arrow-right {
+            right: 20px;
+        }
+
+        .nav-arrow svg {
+            pointer-events: none;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-arrow {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .nav-arrow-left {
+                left: 10px;
+            }
+            
+            .nav-arrow-right {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="revista-container">
+        <div class="revista-viewer" id="revistaViewer">
+            <div class="paginas-container" id="paginasContainer">
+                <!-- As imagens da revista serão inseridas aqui -->
+                <!-- Exemplo de como adicionar as páginas: -->
+                <img src=imagens/d0.jpg alt="Página 1" class="pagina">
+                <img src=imagens/d1.jpg alt="Página 2" class="pagina">
+                <img src=imagens/d2.jpg alt="Página 3" class="pagina">
+                <img src=imagens/d3.jpg alt="Página 4" class="pagina">
+                <img src=imagens/d4.jpg alt="Página 5" class="pagina">
+                <img src="imagens/d5.jpg" alt="Página 1" class="pagina">
+                <img src="imagens/d6.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d7.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d8.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d9.jpg" alt="Página 5" class="pagina">                 
+                <img src="imagens/d10.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d11.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d12.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d13.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d14.jpg" alt="Página 1" class="pagina">
+                <img src="imagens/d15.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d16.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d17.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d18.jpg" alt="Página 5" class="pagina">         
+                <img src="imagens/d19.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d20.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d21.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d22.jpg" alt="Página 1" class="pagina">
+                <img src="imagens/d23.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d24.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d25.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d26.jpg" alt="Página 5" class="pagina">               
+                <img src="imagens/d27.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d28.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d29.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d30.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d31.jpg" alt="Página 1" class="pagina">
+                <img src="imagens/d32.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d33.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d34.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d35.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d36.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d37.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d38.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d39.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d40.jpg" alt="Página 1" class="pagina">
+                <img src="imagens/d41.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d42.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d43.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d44.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d45.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d46.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d47.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d48.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d49.jpg" alt="Página 1" class="pagina">
+                <img src="imagens/d50.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d51.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d52.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d53.jpg" alt="Página 5" class="pagina">               
+                <img src="imagens/d54.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d55.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d56.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d57.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d58.jpg" alt="Página 1" class="pagina">
+                <img src="imagens/d59.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d60.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d61.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d62.jpg" alt="Página 5" class="pagina">               
+                <img src="imagens/d63.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d64.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d65.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d66.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d67.jpg" alt="Página 1" class="pagina">
+                <img src="imagens/d68.jpg" alt="Página 2" class="pagina">
+                <img src="imagens/d69.jpg" alt="Página 3" class="pagina">
+                <img src="imagens/d70.jpg" alt="Página 4" class="pagina">
+                <img src="imagens/d71.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d72.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d73.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d74.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d75.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d76.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d77.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d78.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d79.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d80.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d81.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d82.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d83.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d84.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d85.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d86.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d87.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d88.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d89.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d90.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d91.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d92.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d93.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d94.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d95.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d96.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d97.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d98.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d99.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d100.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d101.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d102.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d103.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d104.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d105.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d106.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d107.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d108.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d109.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d110.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d111.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d112.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d113.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d114.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d115.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d116.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d117.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d118.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d119.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d120.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d121.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d122.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d123.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d124.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d125.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d126.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d127.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d128.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d129.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d130.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d131.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d132.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d133.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d134.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d135.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d136.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d137.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d138.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d139.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d140.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d141.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d142.jpg" alt="Página 5" class="pagina">                
+                <img src="imagens/d143.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d144.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d145.jpg" alt="Página 5" class="pagina">
+                <img src="imagens/d146.jpg" alt="Página 5" class="pagina">              
+                <img src="imagens/d147.jpg" alt="Página 5" class="pagina">                
+                <!-- Adicione mais páginas conforme necessário -->
+            </div>
+        </div>
+        
+        <!-- Setas de navegação -->
+        <button class="nav-arrow nav-arrow-left" id="navLeft">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18L9 12L15 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+        
+        <button class="nav-arrow nav-arrow-right" id="navRight">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 18L15 12L9 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        // Variáveis para controle do drag
+        let isDragging = false;
+        let startX = 0;
+        let scrollLeft = 0;
+
+        // Elementos
+        const revistaViewer = document.getElementById('revistaViewer');
+        const navLeft = document.getElementById('navLeft');
+        const navRight = document.getElementById('navRight');
+
+        // Função para iniciar o drag (mouse)
+        function startDrag(e) {
+            isDragging = true;
+            revistaViewer.style.cursor = 'grabbing';
+            startX = e.pageX - revistaViewer.offsetLeft;
+            scrollLeft = revistaViewer.scrollLeft;
+        }
+
+        // Função para iniciar o drag (touch)
+        function startDragTouch(e) {
+            isDragging = true;
+            revistaViewer.style.cursor = 'grabbing';
+            startX = e.touches[0].pageX - revistaViewer.offsetLeft;
+            scrollLeft = revistaViewer.scrollLeft;
+        }
+
+        // Função para parar o drag
+        function stopDrag() {
+            isDragging = false;
+            revistaViewer.style.cursor = 'grab';
+        }
+
+        // Função para fazer o drag (mouse)
+        function drag(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+            const x = e.pageX - revistaViewer.offsetLeft;
+            const walk = (x - startX) * 2; // Multiplicador para velocidade
+            revistaViewer.scrollLeft = scrollLeft - walk;
+        }
+
+        // Função para fazer o drag (touch)
+        function dragTouch(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+            const x = e.touches[0].pageX - revistaViewer.offsetLeft;
+            const walk = (x - startX) * 2; // Multiplicador para velocidade
+            revistaViewer.scrollLeft = scrollLeft - walk;
+        }
+
+        // Event listeners para mouse
+        revistaViewer.addEventListener('mousedown', startDrag);
+        revistaViewer.addEventListener('mouseleave', stopDrag);
+        revistaViewer.addEventListener('mouseup', stopDrag);
+        revistaViewer.addEventListener('mousemove', drag);
+
+        // Event listeners para touch (mobile)
+        revistaViewer.addEventListener('touchstart', startDragTouch);
+        revistaViewer.addEventListener('touchend', stopDrag);
+        revistaViewer.addEventListener('touchmove', dragTouch);
+
+        // Prevenir seleção de texto durante o drag
+        revistaViewer.addEventListener('selectstart', (e) => e.preventDefault());
+
+        // Função para rolagem suave
+        function smoothScroll(element, target, duration) {
+            const start = element.scrollLeft;
+            const change = target - start;
+            const startTime = performance.now();
+
+            function animateScroll(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Função de easing (ease-out)
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                
+                element.scrollLeft = start + (change * easeOut);
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animateScroll);
+                }
+            }
+            
+            requestAnimationFrame(animateScroll);
+        }
+
+        // Função para navegar para a esquerda
+        function navigateLeft() {
+            const scrollAmount = revistaViewer.clientWidth * 0.8; // 80% da largura visível
+            const targetScroll = Math.max(0, revistaViewer.scrollLeft - scrollAmount);
+            smoothScroll(revistaViewer, targetScroll, 800); // 800ms de duração
+        }
+
+        // Função para navegar para a direita
+        function navigateRight() {
+            const scrollAmount = revistaViewer.clientWidth * 0.8; // 80% da largura visível
+            const maxScroll = revistaViewer.scrollWidth - revistaViewer.clientWidth;
+            const targetScroll = Math.min(maxScroll, revistaViewer.scrollLeft + scrollAmount);
+            smoothScroll(revistaViewer, targetScroll, 800); // 800ms de duração
+        }
+
+        // Event listeners para as setas de navegação
+        navLeft.addEventListener('click', navigateLeft);
+        navRight.addEventListener('click', navigateRight);
+
+        // Navegação por teclado (opcional)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                navigateLeft();
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                navigateRight();
+            }
+        });
+    </script>
+</body>
+</html>
+
